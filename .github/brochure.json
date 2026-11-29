@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "ProjectVania",
+  "kind": "game",
+  "tagline": "Hand-tuned 2D platforming you can repaint while you play.",
+  "summary": "A Unity 6 rebuild of ProjectVania, a 2009 XNA side-scrolling platformer sandbox: a Castlevania-flavoured hero who runs, jumps, kneels, slides and wall-slides on a 16-pixel grid, with a live map editor and a typed console built into the game.",
+  "pitchTitle": "The feel of 2009, kept to the frame",
+  "pitch": [
+    "ProjectVania was an engine-first sandbox built in XNA in 2009, and its platforming feel is the reason it was worth bringing back. Acceleration, a 200 px/s run cap, separate ground and air drag, a fixed jump curve that rises about 76 pixels, a wall slide capped at 83 px/s, a kneel on a hard landing and a slide out of a run: the rebuild matches the original's per-frame arithmetic, verified by an end-to-end scripted run.",
+    "The game doubles as its own level editor. One key flips the running game into a map editor with a tile palette and a cursor that scrolls the camera: left click places a solid tile, right click erases, and you can drag the hero around with the mouse. Flip back and play on what you just built.",
+    "Press the tilde key and a console slides down over the world. It speaks the original's little script language: `say`, `yell`, `fade`, `play music`, `mute`, `console text red` and friends. Everything the original had plays in Unity 6, on a modern architecture ready for more."
+  ],
+  "audience": [
+    { "title": "Metroidvania and Castlevania fans", "text": "A hero whose sprites are named Morris, Shanoa, Leo and Richter, with the acrobatics to match." },
+    { "title": "Players who love to tinker", "text": "Paint and erase tiles mid-run, then test the jump you just designed without leaving the game." },
+    { "title": "Platformer designers", "text": "A precise reference for movement tuning: every number is a validated JSON setting you can read and change." },
+    { "title": "Unity developers", "text": "A complete example of a fixed 60 Hz engine-free Core, command-and-event state, and a game composed entirely in code." }
+  ],
+  "features": [
+    { "title": "Exact platforming", "text": "Run, jump, kneel, slide and wall-slide, matched to the original's per-frame numbers so the controls feel the way they did in 2009." },
+    { "title": "Live map editor", "text": "One key opens the editor over the running game: a tile palette, place and erase on the 16 px grid, and drag the player with the mouse." },
+    { "title": "A console that is part of the game", "text": "The tilde key slides down a typed console running the original's script language for messages, fades, music and more." },
+    { "title": "A full camera rig", "text": "Loose, locked, cursor and free camera modes, with scroll, zoom and rotate." },
+    { "title": "Game states and a main menu", "text": "The original's main menu as an in-game overlay, a message stack, a fade lens and a debug readout." },
+    { "title": "Keyboard and Xbox pad", "text": "Input bindings for keyboard and an Xbox controller, per game state, on the Unity Input System." },
+    { "title": "Post-process effects", "text": "The original's effects rebuilt on URP, plus its audio cues and music with a mute that works from the console too." },
+    { "title": "Online-ready", "text": "An online scene on the shared Unity.Multiplayer kit offers Host, Join by IP and Join by code, kept in step by a host-ordered lockstep." },
+    { "title": "Nothing left behind", "text": "Everything the original left unwired is kept as data, and the BIBLE records every decision and every fixed defect." }
+  ],
+  "stepsTitle": "Play, edit, play again",
+  "steps": [
+    { "title": "Run the level", "text": "Sprint, jump and wall-slide across the painted mountain-farmhouse backdrop." },
+    { "title": "Flip to the editor", "text": "Open the map editor and paint or erase tiles right where you stand." },
+    { "title": "Script a moment", "text": "Open the console and make the game say, yell, fade or change the music." },
+    { "title": "Try it out", "text": "Flip back to play and take the jump you just built." }
+  ],
+  "quickstart": {
+    "title": "Build and play it",
+    "text": "Unity 6000.4.3f1 runs headless here, so nothing needs the Editor open.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Unity.Rea.ProjectVania.git\ncd Unity.Rea.ProjectVania\n.\\unity.ps1 build\n.\\play.ps1 -Sound"
+  },
+  "stack": ["Unity 6", "C#", "URP", "Input System", "UI Toolkit", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "ProjectVania is one of MindAttic's Unity.Rea games: faithful Unity 6 resurrections of older prototypes, rebuilt with an engine-free tested Core, tuning as validated data and everything composed in code, keeping the original's play and fixing only its bugs.",
+      "It runs on the shared MindAttic Unity kit for profiles, settings and online play."
+    ],
+    "related": [
+      { "name": "Unity.Shared", "text": "Profiles, settings and the session mute" },
+      { "name": "Unity.Multiplayer", "text": "The networking kit behind the online scene" },
+      { "name": "Unity.Rea.Overworld", "text": "A top-down RPG prototype, rebuilt the same way" },
+      { "name": "Unity.Rea.Chain", "text": "A physics-chain arcade game from the DirectX era" }
+    ]
+  },
+  "status": {
+    "stage": "Complete",
+    "headline": "Feature-complete port; confirming the Release build",
+    "text": "Every system the original had plays in Unity 6, matched to its per-frame arithmetic and verified by an end-to-end scripted run. The last step is a deployed Windows Release player played end to end.",
+    "milestone": "A faithful, playable Windows Release build: run, jump, slide and wall-cling across the level, open the console, edit the map live."
+  },
+  "callToAction": "Take the jump"
+}

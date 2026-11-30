@@ -1,4 +1,4 @@
-﻿---
+---
 layer: spec
 status: living
 ---
@@ -10,9 +10,10 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): a Unity.Rea faithful port; owner rule: fix bugs only, never change the gameplay.
 A Unity 6 rebuild of the owner's XNA *ProjectVania* platformer sandbox: acrobatic characters on a 16 px grid with a slide-down console, a live map editor and a main menu, kept to the original's per-frame numbers.
 
-The finished product is the original engine demo, faithfully reproduced (fix bugs only, never change the gameplay), shipped as Windows players on R:, with its online mode (host, join by IP or code, seats) proven between two machines.
+The finished product is the original engine demo, faithfully reproduced (fix bugs only, never change the gameplay), shipped as Installed Windows players, with its online mode (host, join by IP or code, seats) proven between two machines.
 
 ## 2. Scope boundary
 ### 2.1 In the product
@@ -22,7 +23,7 @@ The finished product is the original engine demo, faithfully reproduced (fix bug
 - Backdrop, camera, HUD, filter effects and sound
 - The main menu, the console and the live map editor
 - Online play on the shared kit beside local play
-- Windows players on R:, headless launch
+- Installed Windows players, headless launch
 
 ### 2.2 Never in the product
 A request that lands here is closed wont-do, not filed as proposed.
@@ -158,22 +159,22 @@ Scripted end-to-end run and headless launch
 ### E6. Faithful port — U.VAN-T46 — MS-88
 Confirmed bugs fixed and a recorded Release play-through that matches the original
 
-#### F6.1 Port bug fixes — U.VAN-T47 — MS-88
+#### F6.1 Faithful play without bugs — U.VAN-T47 — MS-88
 Fix every confirmed bug without changing gameplay
 
 - **S6.1.1 Exhaustive bughunt** — U.VAN-T44 — MS-88 (task)
-  Hunt Unity.Rea.ProjectVania for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Port bug fixes
+  Hunt Unity.Rea.ProjectVania for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Faithful play without bugs
 
 #### F6.2 Release play-through — U.VAN-T48 — MS-88
 The deployed Release player played start to finish against RECONSTRUCTION
 
 - **S6.2.1 Release play-through** — U.VAN-T52 — MS-88 (task)
-  Play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap
+  Play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
 
 ### E7. Windows release — U.VAN-T49 — MS-88
 Players deployed on R: and the owner sign-off
 
-#### F7.1 Players on R: — U.VAN-T50 — MS-88
+#### F7.1 Installed Windows players — U.VAN-T50 — MS-88
 Debug and Release players deploy to R:\MindAttic\Apps and launch
 
 - **S7.1.1 Unity.Rea.ProjectVania on R:** — U.VAN-T45 — MS-88 (task)
@@ -206,14 +207,15 @@ Fit and finish, docs current, players redeployed to R:, owner sign-off of the fi
 Windows only. Keyboard and Xbox pad. Fixed per-frame numbers from the original. No accounts, no secrets.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 Unity 6 with URP and the Input System; com.mindattic.unity.shared; Unity.Multiplayer and MindAttic Components (online); the shared run menu to deploy to R:. Nothing consumes it.
 
 ## 7. Release sequence
-1. **MS-88 — faithful playable port** (active, `docs/RELEASE.md`): U.VAN-T46 Faithful port (900), U.VAN-T49 Windows release (800). Bugs fixed, a recorded Release play-through, Windows players on R:, the owner's sign-off.
+1. **MS-88 — faithful playable port** (active, `docs/RELEASE.md`): U.VAN-T46 Faithful port (900), U.VAN-T49 Windows release (800). Bugs fixed, a recorded Release play-through, Installed Windows players, the owner's sign-off.
 2. **MS-143 — Unity.Rea.ProjectVania 1.1: online play verified** (planned, the finished product): U.VAN-T70 Online play verified (700), ending with polish and release (U.VAN-T74, 780). When it is reached, the product is finished.
 
 ## 8. Change log
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RECONSTRUCTION, charter, code and ticket history. Every built story is a closed ticket under a built epic. The one unbuilt capability the docs describe, the online mode (built, never proven between two machines), became planned milestone MS-143. For the owner: confirm that verifying online play is the right finish line. | MAT-T380 |
-
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 7 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |

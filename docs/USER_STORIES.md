@@ -82,10 +82,10 @@ updated: 2026-10-23
 | U.VAN-T44 | 2026-11-24 | fix | open | Hunt Unity.Rea.ProjectVania for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Port bug fixes | — |
 | U.VAN-T45 | 2026-11-26 | feature | open | Unity.Rea.ProjectVania: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Rea.ProjectVania\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch | — |
 | U.VAN-T46 | 2026-11-27 | feature | open | Confirmed bugs fixed and a recorded Release play-through that matches the original | — |
-| U.VAN-T47 | 2026-11-27 | feature | open | Fix every confirmed bug without changing gameplay | — |
+| U.VAN-T47 | 2026-11-27 | feature | open | Every confirmed bug fixed without changing the original gameplay | — |
 | U.VAN-T48 | 2026-11-27 | feature | open | The deployed Release player played start to finish against RECONSTRUCTION | — |
-| U.VAN-T49 | 2026-11-27 | feature | open | Players deployed on R: and the owner sign-off | — |
-| U.VAN-T50 | 2026-11-27 | feature | open | Debug and Release players deploy to R:\MindAttic\Apps and launch | — |
+| U.VAN-T49 | 2026-11-27 | feature | open | Installed Windows players and the owner's sign-off | — |
+| U.VAN-T50 | 2026-11-27 | feature | open | Debug and Release Windows players install through the shared run menu and launch | — |
 | U.VAN-T51 | 2026-11-27 | feature | open | The owner plays the Release player end to end | — |
 | U.VAN-T52 | 2026-11-27 | chore | open | Play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap | — |
 | U.VAN-T53 | 2026-11-27 | chore | open | OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release end to end (run, jump, slide and wall-cling across the level, console, live map edit) and sign off the faithful-port milestone, or file what is wrong | — |
@@ -105,9 +105,9 @@ updated: 2026-10-23
 | U.VAN-T67 | 2026-11-30 | feature | closed | Online play and the end-to-end checks | built: MAT-T360 spec |
 | U.VAN-T68 | 2026-11-30 | feature | closed | Online play on Unity.Multiplayer | built: MAT-T360 spec |
 | U.VAN-T69 | 2026-11-30 | feature | closed | Scripted end-to-end run and headless launch | built: MAT-T360 spec |
-| U.VAN-T70 | 2026-11-30 | feature | open | Online play, already built (the Online scene (-online / play.ps1 -Online) on the shared kit: Host, Join by IP, Join by code, the lobby and seats), proven between two machines and released as 1.1 | — |
+| U.VAN-T70 | 2026-11-30 | feature | open | Online play, already built on the shared Unity.Multiplayer kit (host, join by address or code, lobby and seats), proven between two machines and released as 1.1 | — |
 | U.VAN-T71 | 2026-11-30 | feature | open | A host and a joining player on two machines play a full session by the original's rules | — |
 | U.VAN-T72 | 2026-11-30 | feature | open | As a player, I host the Release player on one PC and a friend joins from another, so we play ProjectVania together online. Acceptance: given two Windows Release players on different machines, when one hosts and the other joins, then both stay in the same game state through a full session; each gap found is filed as a fix task under this feature. | — |
 | U.VAN-T73 | 2026-11-30 | feature | open | As the owner, an online session plays by exactly the rules of local play, so the port stays faithful online. Acceptance: given the same inputs, when played locally and online, then outcomes match docs/RECONSTRUCTION.md; any difference is a bug, recorded and filed as a fix task. | — |
 | U.VAN-T74 | 2026-11-30 | feature | open | Fit and finish, docs current, players redeployed to R:, owner sign-off of the finished product | — |
-| U.VAN-T75 | 2026-11-30 | feature | open | As the owner, the 1.1 players are redeployed to R:\MindAttic\Apps\Unity.Rea.ProjectVania, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off). | — |
+| U.VAN-T75 | 2026-11-30 | feature | open | As the owner, the 1.1 players are reinstalled, the docs describe the online mode as verified, and I sign off the finished product. Acceptance: given the reinstalled Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off). | — |

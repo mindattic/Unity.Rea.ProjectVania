@@ -13,6 +13,10 @@ per-frame arithmetic and verified by an end-to-end scripted run, and the repo is
 development on a modern architecture (an engine-free, tested Core; data-driven tuning; everything composed
 in code).
 
+## Scope
+
+The complete product, every epic, feature and story built or still to come, is written down in [SPEC.md](SPEC.md): the faithful port is built, MS-88 (the current finish line in [RELEASE.md](RELEASE.md)) deploys and signs it off, and MS-143 proves its online mode between two machines, which finishes the product. Changes to gameplay are never in scope: fix bugs only.
+
 ## Why
 
 The original is an engine-first sandbox from 2009 whose platforming feel is worth keeping exactly:

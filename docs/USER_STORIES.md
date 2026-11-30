@@ -89,3 +89,25 @@ updated: 2026-10-23
 | U.VAN-T51 | 2026-11-27 | feature | open | The owner plays the Release player end to end | — |
 | U.VAN-T52 | 2026-11-27 | chore | open | Play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap | — |
 | U.VAN-T53 | 2026-11-27 | chore | open | OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release end to end (run, jump, slide and wall-cling across the level, console, live map edit) and sign off the faithful-port milestone, or file what is wrong | — |
+| U.VAN-T54 | 2026-11-27 | feature | wont-do | MS-88 check #2 (exists) fails: R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release holds a player that launches | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| U.VAN-T55 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 339caff |
+| U.VAN-T56 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| U.VAN-T57 | 2026-11-30 | feature | closed | Engine-free core, data, a code-built project and every original asset | built: MAT-T360 spec |
+| U.VAN-T58 | 2026-11-30 | feature | closed | Stories A1 to A3, A16 and A17 | built: MAT-T360 spec |
+| U.VAN-T59 | 2026-11-30 | feature | closed | Input, the grid world, movement and the characters | built: MAT-T360 spec |
+| U.VAN-T60 | 2026-11-30 | feature | closed | Input, the 16 px grid world, running, jumping, kneeling and wall jumps | built: MAT-T360 spec |
+| U.VAN-T61 | 2026-11-30 | feature | closed | Animated characters, Shanoa and Leo playable | built: MAT-T360 spec |
+| U.VAN-T62 | 2026-11-30 | feature | closed | Backdrop, camera, HUD, filter and sound | built: MAT-T360 spec |
+| U.VAN-T63 | 2026-11-30 | feature | closed | Stories A8, A9, A12, A13 and A15 | built: MAT-T360 spec |
+| U.VAN-T64 | 2026-11-30 | feature | closed | Main menu, console and live map editor | built: MAT-T360 spec |
+| U.VAN-T65 | 2026-11-30 | feature | closed | Stories A10 and A11 | built: MAT-T360 spec |
+| U.VAN-T66 | 2026-11-30 | feature | closed | Story A14 | built: MAT-T360 spec |
+| U.VAN-T67 | 2026-11-30 | feature | closed | Online play and the end-to-end checks | built: MAT-T360 spec |
+| U.VAN-T68 | 2026-11-30 | feature | closed | Online play on Unity.Multiplayer | built: MAT-T360 spec |
+| U.VAN-T69 | 2026-11-30 | feature | closed | Scripted end-to-end run and headless launch | built: MAT-T360 spec |
+| U.VAN-T70 | 2026-11-30 | feature | open | Online play, already built (the Online scene (-online / play.ps1 -Online) on the shared kit: Host, Join by IP, Join by code, the lobby and seats), proven between two machines and released as 1.1 | — |
+| U.VAN-T71 | 2026-11-30 | feature | open | A host and a joining player on two machines play a full session by the original's rules | — |
+| U.VAN-T72 | 2026-11-30 | feature | open | As a player, I host the Release player on one PC and a friend joins from another, so we play ProjectVania together online. Acceptance: given two Windows Release players on different machines, when one hosts and the other joins, then both stay in the same game state through a full session; each gap found is filed as a fix task under this feature. | — |
+| U.VAN-T73 | 2026-11-30 | feature | open | As the owner, an online session plays by exactly the rules of local play, so the port stays faithful online. Acceptance: given the same inputs, when played locally and online, then outcomes match docs/RECONSTRUCTION.md; any difference is a bug, recorded and filed as a fix task. | — |
+| U.VAN-T74 | 2026-11-30 | feature | open | Fit and finish, docs current, players redeployed to R:, owner sign-off of the finished product | — |
+| U.VAN-T75 | 2026-11-30 | feature | open | As the owner, the 1.1 players are redeployed to R:\MindAttic\Apps\Unity.Rea.ProjectVania, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off). | — |

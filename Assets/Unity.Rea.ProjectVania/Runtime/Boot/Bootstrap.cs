@@ -31,6 +31,13 @@ namespace Unity.Rea.ProjectVania
         /// <summary>The composed game, or null before the bootstrap ran or after it stopped on bad settings.</summary>
         public static GameHost Current { get; private set; }
 
+        /// <summary>The UI's <see cref="PanelSettings"/> and the world's effect <see cref="Material"/> of the current
+        /// composition, tracked so <see cref="Remove"/> can destroy them: both are created fresh by <see cref="Compose"/>
+        /// (<see cref="ScriptableObject.CreateInstance{T}"/>, <c>new Material</c>) and are not freed just because the
+        /// <see cref="RootName"/> hierarchy referencing them is destroyed.</summary>
+        static PanelSettings _panel;
+        static Material _effectMaterial;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void OnLoad()
         {
@@ -114,6 +121,7 @@ namespace Unity.Rea.ProjectVania
             // coordinates (RECONSTRUCTION 6.1); the GUI after it is not.
             var effect = SpriteEffect.World(settings.Effects);
             var effectMaterial = WorldEffectMaterial.World(settings.Effects);
+            _effectMaterial = effectMaterial;
             BuildMap(root.transform, host, settings, effect, effectMaterial);
             BuildCharacters(root.transform, host, settings, effectMaterial);
             var ui = BuildUi(root.transform);
@@ -180,6 +188,7 @@ namespace Unity.Rea.ProjectVania
             var panel = ScriptableObject.CreateInstance<PanelSettings>();
             panel.name = "ProjectVaniaPanel";
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UnityDefaultRuntimeTheme");
+            _panel = panel;
 
             var uiObject = new GameObject("UI");
             uiObject.transform.SetParent(parent, false);
@@ -217,6 +226,20 @@ namespace Unity.Rea.ProjectVania
 
         static void Remove(GameObject target)
         {
+            DestroyObject(target);
+            DestroyObject(_panel);
+            DestroyObject(_effectMaterial);
+            _panel = null;
+            _effectMaterial = null;
+        }
+
+        static void DestroyObject(UnityEngine.Object target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
             if (Application.isPlaying)
             {
                 UnityEngine.Object.Destroy(target);

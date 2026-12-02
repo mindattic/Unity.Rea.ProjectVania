@@ -36,6 +36,7 @@ namespace Unity.Rea.ProjectVania.EditorTools
                     throw new InvalidOperationException("The settings did not load.");
                 }
 
+                var ppu = host.Settings.Grid.PixelsPerUnit;
                 Steps(host, 300);
 
                 Present(host);
@@ -136,7 +137,7 @@ namespace Unity.Rea.ProjectVania.EditorTools
                 Edit(host, 400f, 300f, 40);
                 Present(host);
                 SaveWithUi(camera, host, Path.Combine(output, "editor-paint.png"));
-                Edit(host, 16f + 16 * 6, 300f + 16 * 3, 1, screen: true);
+                Edit(host, ppu + ppu * 6, 300f + ppu * 3, 1, screen: true);
                 Present(host);
                 SaveWithUi(camera, host, Path.Combine(output, "editor-palette.png"));
                 Edit(host, 400f, 300f, 1);
@@ -147,7 +148,7 @@ namespace Unity.Rea.ProjectVania.EditorTools
                 var follow = camera.GetComponent<GameCamera>();
                 follow.enabled = false;
                 camera.GetComponent<PixelPerfectCamera>().Magnification = 1f;
-                camera.transform.SetPositionAndRotation(new Vector3(300f / 16f, -200f / 16f, camera.transform.position.z), Quaternion.identity);
+                camera.transform.SetPositionAndRotation(new Vector3(300f / ppu, -200f / ppu, camera.transform.position.z), Quaternion.identity);
                 Save(camera, Path.Combine(output, "corner.png"));
 
                 host.World.Submit(new ToggleMapEditor(PlayerId.One));
@@ -265,6 +266,7 @@ namespace Unity.Rea.ProjectVania.EditorTools
         {
             var texture = Resources.Load<Texture2D>(MapView.PathOf(host.Settings.Grid.TilesetAsset));
             var source = MapView.Download(texture);
+            var ppu = host.Settings.Grid.PixelsPerUnit;
             var origin = new Vector3(1000f, 1000f, 0f);
             var cameraObject = new GameObject("EffectCheckCamera");
             var spriteObject = new GameObject("EffectCheckSprite", typeof(SpriteRenderer));
@@ -278,14 +280,14 @@ namespace Unity.Rea.ProjectVania.EditorTools
                 camera.backgroundColor = Color.black;
                 camera.cullingMask = 1 << layer;
                 camera.orthographic = true;
-                camera.orthographicSize = 600f / 2f / 16f;
+                camera.orthographicSize = PixelPerfect.OrthographicSize(ppu);
                 camera.aspect = 800f / 600f;
 
                 // The sprite's top-left on the view's top-left pixel, one texel a pixel.
                 var renderer = spriteObject.GetComponent<SpriteRenderer>();
                 spriteObject.layer = layer;
-                renderer.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0f, 1f), 16f, 0, SpriteMeshType.FullRect);
-                spriteObject.transform.position = origin + new Vector3(-400f / 16f, 300f / 16f, 0f);
+                renderer.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0f, 1f), ppu, 0, SpriteMeshType.FullRect);
+                spriteObject.transform.position = origin + new Vector3(-400f / ppu, 300f / ppu, 0f);
 
                 var black = new Rgba(0, 0, 0, 255);
                 foreach (EffectPreset preset in Enum.GetValues(typeof(EffectPreset)))
@@ -482,8 +484,9 @@ namespace Unity.Rea.ProjectVania.EditorTools
             {
                 camera.rect = new Rect(0f, 0f, 1f, 1f);
                 camera.orthographic = true;
-                // 600 rows at 16 px per unit over the camera's zoom, as PixelPerfectCamera frames it
-                camera.orthographicSize = 600f / 2f / 16f / camera.GetComponent<PixelPerfectCamera>().Magnification;
+                var pixelPerfect = camera.GetComponent<PixelPerfectCamera>();
+                // 600 rows at the grid's pixels per unit over the camera's zoom, as PixelPerfectCamera frames it
+                camera.orthographicSize = PixelPerfect.OrthographicSize(pixelPerfect.PixelsPerUnit) / pixelPerfect.Magnification;
                 camera.aspect = 800f / 600f;
                 camera.targetTexture = target;
                 camera.Render();

@@ -201,11 +201,6 @@ namespace Unity.Rea.ProjectVania.Core.Input
         /// <summary><c>CheckInput_MainMenu</c>.</summary>
         static void MainMenu(Reader read, PlayerId player, List<ICommand> output)
         {
-            if (read.Pressed(InputAction.Console))
-            {
-                output.Add(new ToggleConsole(player));
-            }
-
             if (read.Pressed(InputAction.MainMenu))
             {
                 output.Add(new ToggleMainMenu(player));
@@ -267,7 +262,7 @@ namespace Unity.Rea.ProjectVania.Core.Input
             }
         }
 
-        /// <summary>The keys Play and MapEditor share after their own: F12, U, the camera chain, C, M.</summary>
+        /// <summary>The keys Play and MapEditor share after their own: F12, U, C, M, the camera chain.</summary>
         static void Toolbox(Reader read, PlayerId player, List<ICommand> output)
         {
             if (read.Pressed(InputAction.Fullscreen))
@@ -280,16 +275,6 @@ namespace Unity.Rea.ProjectVania.Core.Input
                 output.Add(new ToggleQuickBar(player));
             }
 
-            // Held, and only the first in this order acts in a step (one if / else if chain in the original).
-            for (var i = 0; i < CameraKeys.Length; i++)
-            {
-                if (read.Down(CameraKeys[i].Action))
-                {
-                    output.Add(new NudgeCamera(player, CameraKeys[i].Nudge));
-                    break;
-                }
-            }
-
             if (read.Pressed(InputAction.CameraMode))
             {
                 output.Add(new CycleCameraMode(player));
@@ -298,6 +283,16 @@ namespace Unity.Rea.ProjectVania.Core.Input
             if (read.Pressed(InputAction.MapEditor))
             {
                 output.Add(new ToggleMapEditor(player));
+            }
+
+            // Held, and only the first in this order acts in a step (one if / else if chain in the original).
+            for (var i = 0; i < CameraKeys.Length; i++)
+            {
+                if (read.Down(CameraKeys[i].Action))
+                {
+                    output.Add(new NudgeCamera(player, CameraKeys[i].Nudge));
+                    break;
+                }
             }
         }
 

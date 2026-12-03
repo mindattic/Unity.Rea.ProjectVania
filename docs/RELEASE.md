@@ -13,22 +13,22 @@ A Unity 6 rebuild of the XNA *ProjectVania* platformer sandbox: one acrobatic ch
 
 ## 2. The milestone: Unity.Rea.ProjectVania faithful port {#milestone}
 - **Milestone:** MS-88, "Unity.Rea.ProjectVania faithful playable port"
-- **Published means:** Development and Release Windows players at `R:\MindAttic\Apps\Unity.Rea.ProjectVania\{Debug,Release}`
+- **Published means:** one Release Windows player at `<Release folder>\Unity.Rea.ProjectVania\`
   (internal; not on a store).
 - **The natural stopping point:** the port is already built; this milestone confirms it as a deployed, playable,
   bug-fixed Release player that plays as the original did, then stops. Owner rule: resurrect the original
   faithfully, fix bugs only, never change the gameplay.
 
 ## 3. Done when (acceptance checks)
-1. build — `run.ps1 -Redeploy` builds both Windows players clean on main.
-2. exists — `R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release` holds a player that launches.
+1. build — `run.ps1 -Redeploy` (or /release) builds the Release Windows player clean on main.
+2. exists — `<Release folder>\Unity.Rea.ProjectVania` holds a player that launches.
 3. signoff — the owner plays the Release player end to end: run, jump, slide and wall-cling across the level, open the console, edit the map live.
 
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | U.VAN-T46 Faithful port | Confirmed bugs fixed, a recorded Release play-through | U.VAN-T47 Port bug fixes (990), U.VAN-T48 Release play-through (980) |
-| 800 | U.VAN-T49 Windows release | Players deployed on R:, owner sign-off | U.VAN-T50 Players on R: (890), U.VAN-T51 Owner sign-off (880) |
+| 800 | U.VAN-T49 Windows release | Release player deployed, owner sign-off | U.VAN-T50 Release player deployed (890), U.VAN-T51 Owner sign-off (880) |
 
 ## 5. Out of scope (not before this milestone)
 Permanent exclusions are the **Never in the product** list in `docs/SPEC.md` §2.2; online verification is the next milestone, MS-143.
@@ -40,7 +40,7 @@ Permanent exclusions are the **Never in the product** list in `docs/SPEC.md` §2
 ## 6. Current verified state
 - Status complete: every story of epic U.VAN-A built and verified by an end-to-end scripted run (README, U.VAN-T30).
 - Bughunt U.VAN-T37 landed (dfeb8a3).
-- The shared run menu deploys to R: (1f17cef, MAT-T312); nothing is under R:\MindAttic\Apps yet.
+- The shared run menu deploys one flat Release player to `<Release folder>\Unity.Rea.ProjectVania` (1f17cef, MAT-T312; Release-only since MAT-T550); it has not been redeployed there yet.
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 6/9 voters answered, all Approve; no dissent (the rest had no provider key).

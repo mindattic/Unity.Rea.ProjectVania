@@ -169,22 +169,22 @@ Fix every confirmed bug without changing gameplay
 The deployed Release player played start to finish against RECONSTRUCTION
 
 - **S6.2.1 Release play-through** — U.VAN-T52 — MS-88 (task)
-  Play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
+  Play the Release player from <Release folder>\Unity.Rea.ProjectVania start to finish (run, jump, slide and wall-cling across the level, console, live map edit) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
 
 ### E7. Windows release — U.VAN-T49 — MS-88
-Players deployed on R: and the owner sign-off
+Release player deployed and the owner sign-off
 
 #### F7.1 Installed Windows players — U.VAN-T50 — MS-88
-Debug and Release players deploy to R:\MindAttic\Apps and launch
+The Release player deploys to the Release folder and launches
 
-- **S7.1.1 Unity.Rea.ProjectVania on R:** — U.VAN-T45 — MS-88 (task)
-  Unity.Rea.ProjectVania: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Rea.ProjectVania\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch
+- **S7.1.1 Unity.Rea.ProjectVania deployed** — U.VAN-T45 — MS-88 (task)
+  Unity.Rea.ProjectVania: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Release Windows player lands and starts at <Release folder>\Unity.Rea.ProjectVania; repoint anything in the repo still naming an old build path. Outcome: the Release player exists there and launches
 
 #### F7.2 Owner sign-off — U.VAN-T51 — MS-88
 The owner plays the Release player end to end
 
 - **S7.2.1 Owner plays Release** — U.VAN-T53 — MS-88 (task)
-  OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.ProjectVania\Release end to end (run, jump, slide and wall-cling across the level, console, live map edit) and sign off the faithful-port milestone, or file what is wrong
+  OWNER ACTION, not for agents: play the Release player from <Release folder>\Unity.Rea.ProjectVania end to end (run, jump, slide and wall-cling across the level, console, live map edit) and sign off the faithful-port milestone, or file what is wrong
 
 ### E8. Online play verified — U.VAN-T70 — MS-143
 Online play, already built (the Online scene (-online / play.ps1 -Online) on the shared kit: Host, Join by IP, Join by code, the lobby and seats), proven between two machines and released as 1.1
@@ -198,17 +198,17 @@ A host and a joining player on two machines play a full session by the original'
   As the owner, an online session plays by exactly the rules of local play, so the port stays faithful online. Acceptance: given the same inputs, when played locally and online, then outcomes match docs/RECONSTRUCTION.md; any difference is a bug, recorded and filed as a fix task.
 
 #### F8.2 Polish and release 1.1 — U.VAN-T74 — MS-143
-Fit and finish, docs current, players redeployed to R:, owner sign-off of the finished product
+Fit and finish, docs current, Release player redeployed, owner sign-off of the finished product
 
 - **S8.2.1 Redeploy, docs current, sign-off** — U.VAN-T75 — MS-143 (after U.VAN-T73)
-  As the owner, the 1.1 players are redeployed to R:\MindAttic\Apps\Unity.Rea.ProjectVania, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off).
+  As the owner, the 1.1 Release player is redeployed to <Release folder>\Unity.Rea.ProjectVania, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off).
 
 ## 5. Non-functional requirements
 Windows only. Keyboard and Xbox pad. Fixed per-frame numbers from the original. No accounts, no secrets.
 
 ## 6. Interfaces and dependencies
 - Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
-Unity 6 with URP and the Input System; com.mindattic.unity.shared; Unity.Multiplayer and MindAttic Components (online); the shared run menu to deploy to R:. Nothing consumes it.
+Unity 6 with URP and the Input System; com.mindattic.unity.shared; Unity.Multiplayer and MindAttic Components (online); the shared run menu to deploy to the Release folder. Nothing consumes it.
 
 ## 7. Release sequence
 1. **MS-88 — faithful playable port** (active, `docs/RELEASE.md`): U.VAN-T46 Faithful port (900), U.VAN-T49 Windows release (800). Bugs fixed, a recorded Release play-through, Installed Windows players, the owner's sign-off.

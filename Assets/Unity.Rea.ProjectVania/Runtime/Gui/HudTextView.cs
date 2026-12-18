@@ -78,6 +78,24 @@ namespace Unity.Rea.ProjectVania
             Refresh();
         }
 
+        /// <summary>
+        /// Whether the original's debug readout (position, camera, cursor, cell, frame rate) is drawn: hidden while the
+        /// tour plays for the camera (U.VAN-T93), the messages still shown.
+        /// </summary>
+        public void ShowReadouts(bool show)
+        {
+            var display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            foreach (var label in new[] { PlayerReadout, CameraReadout, CellReadout, FrameRateReadout })
+            {
+                if (label != null) label.style.display = display;
+            }
+
+            foreach (var label in _cursor)
+            {
+                label.style.display = display;
+            }
+        }
+
         void LateUpdate()
         {
             if (_data == null)

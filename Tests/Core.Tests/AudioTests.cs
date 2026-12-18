@@ -60,7 +60,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             {
                 "music1", "footstep_1", "footstep_2", "drag", "step1", "jump1", "step2",
                 "machine_1", "machine_1_short", "menu_open", "menu_close", "menu_move", "menu_select",
-            }));
+            }.Concat(AssetParityTests.EventWaves)));
             Assert.That(audio.RunCue, Is.EqualTo("step2"));
             Assert.That(audio.WallSlideCue, Is.EqualTo("drag"));
             Assert.That(audio.FindCue("drag").Seconds, Is.EqualTo(0.26f));
@@ -186,7 +186,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
         }
 
         [Test]
-        public void TheUnplayedCuesAreNeverNamed()
+        public void TheUnplayedCuesAreNeverNamedAndAJumpIsHeardLeavingAndLanding()
         {
             var s = Settings();
             var w = Landed(s);
@@ -196,9 +196,10 @@ namespace Unity.Rea.ProjectVania.Core.Tests
                 heard.UnionWith(Step(w, command));
             }
 
-            Assert.That(heard, Does.Not.Contain("music1").And.Not.Contain("footstep_1").And.Not.Contain("footstep_2")
-                .And.Not.Contain("step1").And.Not.Contain("jump1"));
-            Assert.That(s.Audio.FindCue("jump1").PlayedBy, Is.EqualTo("commented out"));
+            Assert.That(heard, Does.Not.Contain("music1").And.Not.Contain("footstep_2").And.Not.Contain("step1"));
+            Assert.That(heard, Does.Contain(s.Audio.JumpCue).And.Contain(s.Audio.LandCue), "U.VAN-T93: the jump the original commented out, and its landing");
+            Assert.That(s.Audio.JumpCue, Is.EqualTo("jump1"));
+            Assert.That(s.Audio.LandCue, Is.EqualTo("footstep_1"));
         }
 
         [Test]
@@ -207,7 +208,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             var s = Settings();
             var w = new GameWorld(Map.FromSettings(s.Grid), s.Player, s.Characters.Find(s.Characters.DefaultCharacter), s.Names, new Random(5), audio: s.Audio);
             w.Characters[1].Reset(new PixelVector(1500, 100));
-            for (var i = 0; i < 300 && w.Characters[0].Action != ActionKind.Standing; i++) Step(w, Idle);
+            for (var i = 0; i < 300 && (w.Characters[0].Action != ActionKind.Standing || w.Characters[1].Action != ActionKind.Standing); i++) Step(w, Idle);
             Assert.That(Enumerable.Range(0, 30).SelectMany(_ => Step(w, Right)), Is.Empty);
         }
 

@@ -93,6 +93,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
             if (menu != null) Menu = new MainMenu(menu);
             if (console != null) Console = new GameConsole(console);
             if (hud != null) Hud = new Hud(hud);
+            _audio = audio;
             Muted = audio != null && audio.Muted;
             _player = player ?? throw new ArgumentNullException(nameof(player));
             if (roster == null) throw new ArgumentNullException(nameof(roster));
@@ -137,6 +138,9 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
 
         // Each character's sounds (step2 and drag), one per character, or none for a world built without audio.json.
         readonly List<CharacterCues> _characterCues = new List<CharacterCues>();
+
+        // audio.json's event cues (U.VAN-T93), or null for a world built without it.
+        AudioData _audio;
         readonly PlayerData _player;
         ActionKind[] _actionsBefore = Array.Empty<ActionKind>();
 
@@ -369,6 +373,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
                 if (_characters[i].Action != _actionsBefore[i])
                 {
                     _events.Add(new CharacterActionChanged(Tick, i, _actionsBefore[i], _characters[i].Action));
+                    Cue(ActionCue(_actionsBefore[i], _characters[i].Action));
                 }
             }
 
@@ -392,6 +397,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
                 // ToggleMapEditor: from the editor to Play with the camera back on LoosePlayer; from anything else (even
                 // the menu) into the editor with the camera Free and the editor cursor on the driven character.
                 case ToggleMapEditor toggle:
+                    Cue(_audio?.EditorCue);
                     if (State == GameState.MapEditor)
                     {
                         ChangeState(toggle.Player, GameState.Play);
@@ -410,6 +416,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
                 // Reset: always back to Play, the camera back on LoosePlayer (every player's, as every character resets)
                 // and every character to the reset position, Falling (RECONSTRUCTION 4.9).
                 case ResetGame reset:
+                    Cue(_audio?.ResetCue);
                     ChangeState(reset.Player, GameState.Play);
                     foreach (var camera in _cameras.Values) camera.SetMode(CameraMode.LoosePlayer);
                     foreach (var character in _characters)
@@ -460,6 +467,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
                     break;
 
                 case CycleCameraMode cycle:
+                    if (Camera(cycle.Player) != null) Cue(_audio?.CameraCue);
                     Camera(cycle.Player)?.CycleMode();
                     break;
 
@@ -490,6 +498,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
 
                 // U (Play and the editor): QuickBar.ToggleQuickBar, ignored while it slides.
                 case ToggleQuickBar _:
+                    if (Hud != null && !Hud.QuickBar.Sliding) Cue(_audio?.QuickBarCue);
                     Hud?.QuickBar.Toggle();
                     break;
 
@@ -528,6 +537,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
             switch (edit.Input)
             {
                 case ConsoleInput.Submit:
+                    Cue(_audio?.SubmitCue);
                     ConsoleScript.Execute(Console.Submit(), Console, this);
                     Console.FinishSubmit();
                     break;
@@ -541,6 +551,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
                     Console.Recall();
                     break;
                 case ConsoleInput.Append:
+                    Cue(_audio?.TypeCue);
                     Console.Append(edit.Text);
                     break;
             }
@@ -615,7 +626,11 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
             {
                 case MenuInput.Back:
                     if (Menu.AtRoot) ToggleMenu(player);
-                    else Menu.Back();
+                    else
+                    {
+                        Cue(_audio?.MenuBackCue);
+                        Menu.Back();
+                    }
                     break;
 
                 case MenuInput.Up:
@@ -650,6 +665,16 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
             if (!Muted && !string.IsNullOrEmpty(cue)) _events.Add(new CueRequested(Tick, cue));
         }
 
+        /// <summary>The sound of a character's action changing: leaving the ground, or coming down onto it.</summary>
+        string ActionCue(ActionKind from, ActionKind to)
+        {
+            if (_audio == null) return null;
+            if (to == ActionKind.Jumping) return _audio.JumpCue;
+            var airborne = from == ActionKind.Jumping || from == ActionKind.Falling || from == ActionKind.WallSliding;
+            var grounded = to == ActionKind.Standing || to == ActionKind.Running || to == ActionKind.Kneeling || to == ActionKind.Sliding;
+            return airborne && grounded ? _audio.LandCue : null;
+        }
+
         /// <summary>What a camera in <paramref name="mode"/> follows: the editor cursor for LooseCursor, else the driven character.</summary>
         PixelVector? CameraTarget(PlayerId player, CameraMode mode)
         {
@@ -676,6 +701,7 @@ namespace Unity.Rea.ProjectVania.Core.Simulation
 
             _characters[from].StopMoving();
             _driven[player.Value] = to;
+            Cue(_audio?.CharacterCue);
             _events.Add(new DrivenCharacterChanged(Tick, player, from, to));
         }
 

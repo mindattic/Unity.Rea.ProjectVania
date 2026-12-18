@@ -199,6 +199,14 @@ namespace Unity.Rea.ProjectVania.Core.Settings
                 }
             }
 
+            foreach (var cue in Audio.EventCues())
+            {
+                if (Audio.FindCue(cue) == null)
+                {
+                    errors.Add($"{AudioFile}: has no cue '{cue}', which one of its event cues names");
+                }
+            }
+
             foreach (var song in new[] { Gui.ConsoleScript.MusicSong, Gui.ConsoleScript.BattleSong })
             {
                 if (Audio.FindSong(song) == null)

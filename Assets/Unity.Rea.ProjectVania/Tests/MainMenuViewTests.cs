@@ -146,7 +146,7 @@ namespace Unity.Rea.ProjectVania.Tests
             Step(MenuInput.Select);
             Step(MenuInput.Back);
             Step(MenuInput.Back);
-            Assert.That(_host.Cues.Played, Is.EqualTo(new[] { "menu_open", "menu_move", "menu_select", "menu_close" }));
+            Assert.That(_host.Cues.Played, Is.EqualTo(new[] { "menu_open", "menu_move", "menu_select", "menu_back", "menu_close" }));
             Assert.That(_host.World.State, Is.EqualTo(GameState.Play));
             Assert.That(CuePlayer.Gain(0), Is.EqualTo(1f));
             Assert.That(CuePlayer.Gain(-1200), Is.EqualTo(0.2512f).Within(1e-4f));

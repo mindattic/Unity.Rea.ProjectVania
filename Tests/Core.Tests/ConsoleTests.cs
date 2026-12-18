@@ -199,7 +199,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
 
             var expected = Enumerable.Range(1, 17).Select(i => -12 * i).Concat(new[] { -200 }).ToList();
             Assert.That(seen, Is.EqualTo(expected));
-            Assert.That(rig.Take<CueRequested>().Select(c => c.Cue), Is.EqualTo(new[] { "machine_1_short" }));
+            Assert.That(rig.Take<CueRequested>().Select(c => c.Cue).Where(c => c != Settings.Audio.LandCue), Is.EqualTo(new[] { "machine_1_short" }), "a character still falling may land during the slide");
         }
 
         [Test]
@@ -403,6 +403,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             Assert.That(rig.World.Muted, Is.True);
             Assert.That(rig.Take<MuteChanged>().Single().Muted, Is.True);
             Assert.That(rig.Take<MessageRequested>().Single().Text, Is.EqualTo("Mute: On"));
+            Assert.That(rig.Take<CueRequested>().Select(c => c.Cue).Last(), Is.EqualTo(Settings.Audio.SubmitCue), "typing mute is heard up to its Enter");
             rig.Run("play music");
             Assert.That(rig.Take<SongRequested>(), Is.Empty, "PlayMusic returns while muted");
             rig.Tap(Key.Escape);
@@ -439,6 +440,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             Assert.That(world.Events.OfType<QuitRequested>().Count(), Is.EqualTo(1));
         }
 
+
         [Test]
         public void ConsoleClearBlanksAllButTheNewestLine()
         {
@@ -459,7 +461,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             Assert.That(rig.Console.PromptY, Is.EqualTo(580));
             rig.Take<CueRequested>();
             rig.Tap(Key.OemTilde);
-            Assert.That(rig.Take<CueRequested>().Single().Cue, Is.EqualTo("machine_1"));
+            Assert.That(rig.Take<CueRequested>().Select(c => c.Cue).Where(c => c != Settings.Audio.LandCue).Single(), Is.EqualTo("machine_1"));
             while (rig.Console.Sliding) rig.Step();
             Assert.That(rig.Console.Y, Is.EqualTo(-600), "slides up to minus its new height");
         }

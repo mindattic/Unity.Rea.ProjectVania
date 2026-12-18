@@ -12,8 +12,8 @@ namespace Unity.Rea.ProjectVania
     /// muted at start, then the console's mute), as the original's play methods returned while <c>Muted</c>, and a cue
     /// already started plays on through a mute, as XACT's did. Every wave the table's cues name is imported but
     /// <c>music1</c>'s (an 11 MB PCM loop no code ever started; the asset sweep, A17, brings it in): the four menu cues,
-    /// the console's two, the run's <c>step2</c> and the wall slide's <c>drag</c>, and the unplayed <c>footstep_1</c>,
-    /// <c>footstep_2</c>, <c>step1</c> and <c>jump1</c>.
+    /// the console's two, the run's <c>step2</c>, the wall slide's <c>drag</c>, the jump's <c>jump1</c> and the landing's
+    /// <c>footstep_1</c>, the unplayed <c>footstep_2</c> and <c>step1</c>, and the synthesised event cues (U.VAN-T93).
     /// </summary>
     public sealed class CuePlayer : MonoBehaviour
     {

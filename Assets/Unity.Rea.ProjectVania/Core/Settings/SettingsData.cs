@@ -844,6 +844,7 @@ namespace Unity.Rea.ProjectVania.Core.Settings
         /// <summary>The pause and mute messages' colour (LightSteelBlue).</summary>
         public SettingsColour NoticeColour { get; private set; }
 
+
         /// <summary>The line a too-short <c>console text|history|bg</c> or <c>commander</c> writes instead of crashing (BIBLE defect 11, fixed).</summary>
         public string UsageConsoleText { get; private set; }
         public string UsageConsoleHistory { get; private set; }
@@ -886,6 +887,36 @@ namespace Unity.Rea.ProjectVania.Core.Settings
         /// <summary>The cue a wall-sliding character makes (<c>Action_Wallslide</c>'s <c>drag</c>), once per clip.</summary>
         public string WallSlideCue { get; private set; }
 
+        /// <summary>
+        /// The sounds the original never made (owner 2026-12-18, U.VAN-T93), each optional: a character leaving the
+        /// ground, landing, the driven character changing, the camera mode cycling, a reset, the map editor opening or
+        /// closing, the quick bar sliding, the menu going up a level, a console keystroke and a console line run.
+        /// </summary>
+        public string JumpCue { get; private set; }
+        public string LandCue { get; private set; }
+        public string CharacterCue { get; private set; }
+        public string CameraCue { get; private set; }
+        public string ResetCue { get; private set; }
+        public string EditorCue { get; private set; }
+        public string QuickBarCue { get; private set; }
+        public string MenuBackCue { get; private set; }
+        public string TypeCue { get; private set; }
+        public string SubmitCue { get; private set; }
+
+        /// <summary>Every optional event cue that is set, for the cross-file check that each is in the table.</summary>
+        public IEnumerable<string> EventCues()
+        {
+            foreach (var cue in new[] { JumpCue, LandCue, CharacterCue, CameraCue, ResetCue, EditorCue, QuickBarCue, MenuBackCue, TypeCue, SubmitCue })
+            {
+                if (!string.IsNullOrEmpty(cue))
+                {
+                    yield return cue;
+                }
+            }
+        }
+
+        static string OptionalCue(SettingsReader r, string key) => r.Has(key) ? r.Text(key) : null;
+
         public Song FindSong(string name)
         {
             foreach (var s in Songs)
@@ -920,6 +951,16 @@ namespace Unity.Rea.ProjectVania.Core.Settings
                 Muted = r.Flag("muted"),
                 RunCue = r.Text("runCue"),
                 WallSlideCue = r.Text("wallSlideCue"),
+                JumpCue = OptionalCue(r, "jumpCue"),
+                LandCue = OptionalCue(r, "landCue"),
+                CharacterCue = OptionalCue(r, "characterCue"),
+                CameraCue = OptionalCue(r, "cameraCue"),
+                ResetCue = OptionalCue(r, "resetCue"),
+                EditorCue = OptionalCue(r, "editorCue"),
+                QuickBarCue = OptionalCue(r, "quickBarCue"),
+                MenuBackCue = OptionalCue(r, "menuBackCue"),
+                TypeCue = OptionalCue(r, "typeCue"),
+                SubmitCue = OptionalCue(r, "submitCue"),
                 Categories = r.Each("categories", c => new AudioCategory
                 {
                     Name = c.Text("name"),

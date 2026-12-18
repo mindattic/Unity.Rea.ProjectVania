@@ -152,6 +152,15 @@ namespace Unity.Rea.ProjectVania.Core.Tests
 
         internal static readonly string[] NeverLoadedWaves = { "bonga", "music1" };
 
+        /// <summary>
+        /// The waves for the sounds the original never made (U.VAN-T93), synthesised by tools/make-event-sfx.py: not the
+        /// original's, so outside the XACT parity counts, each its own cue of the same name.
+        /// </summary>
+        internal static readonly string[] EventWaves =
+        {
+            "character_switch", "camera_mode", "reset_warp", "editor_toggle", "quickbar_slide", "menu_back", "console_key", "console_submit",
+        };
+
         internal static readonly string[] Songs = { "music", "battle" };
 
         /// <summary>
@@ -185,11 +194,13 @@ namespace Unity.Rea.ProjectVania.Core.Tests
         public void DataFile_TheXactProjectAndItsBanksAreFullyCapturedInAudioJson()
         {
             var audio = Load().Audio;
+            var xact = audio.Cues.Where(c => !EventWaves.Contains(c.Cue)).ToList();
             Assert.That(audio.Categories.Count, Is.EqualTo(5), OriginalDataFiles[2].original);
-            Assert.That(audio.Cues.Count, Is.EqualTo(13), OriginalDataFiles[0].original);
-            Assert.That(audio.Cues.Count(c => c.Bank == "sfx"), Is.EqualTo(6), OriginalDataFiles[3].original);
-            Assert.That(audio.Cues.Count(c => c.Bank == "ambience"), Is.EqualTo(6), OriginalDataFiles[4].original);
-            Assert.That(audio.Cues.Count(c => c.Bank == "music"), Is.EqualTo(1), OriginalDataFiles[5].original);
+            Assert.That(xact.Count, Is.EqualTo(13), OriginalDataFiles[0].original);
+            Assert.That(xact.Count(c => c.Bank == "sfx"), Is.EqualTo(6), OriginalDataFiles[3].original);
+            Assert.That(xact.Count(c => c.Bank == "ambience"), Is.EqualTo(6), OriginalDataFiles[4].original);
+            Assert.That(xact.Count(c => c.Bank == "music"), Is.EqualTo(1), OriginalDataFiles[5].original);
+            Assert.That(audio.Cues.Count, Is.EqualTo(13 + EventWaves.Length));
             Assert.That(audio.Songs.Count, Is.EqualTo(2));
         }
 
@@ -242,7 +253,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             }
 
             var shipped = Directory.EnumerateFiles(Path.Combine(ResourcesFolder, "Audio"), "*.wav").Count();
-            Assert.That(shipped, Is.EqualTo(LoadedWaves.Length));
+            Assert.That(shipped, Is.EqualTo(LoadedWaves.Length + EventWaves.Length));
         }
 
         [Test]

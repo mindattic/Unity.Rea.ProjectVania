@@ -208,7 +208,7 @@ namespace Unity.Rea.ProjectVania.Core.Tests
         public void AudioCues_AreTheXactTable()
         {
             var audio = Load().Audio;
-            Assert.That(audio.Cues.Count, Is.EqualTo(13));
+            Assert.That(audio.Cues.Count, Is.EqualTo(13 + AssetParityTests.EventWaves.Length));
             Assert.That(audio.FindCue("step2").Volume, Is.EqualTo(-1200));
             Assert.That(audio.FindCue("music1").Loop, Is.EqualTo(255));
             Assert.That(audio.Categories.Count, Is.EqualTo(5));

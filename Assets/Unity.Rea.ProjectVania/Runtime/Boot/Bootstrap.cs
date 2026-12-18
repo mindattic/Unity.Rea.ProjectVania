@@ -70,6 +70,17 @@ namespace Unity.Rea.ProjectVania
             }
 
             Current = Compose(result.Settings);
+            if (TourPilot.Requested())
+            {
+                Current.StartTour();
+                var hudText = Current.GetComponentInChildren<HudTextView>();
+                if (hudText != null)
+                {
+                    hudText.ShowReadouts(false);
+                    Current.TourEnded += () => hudText.ShowReadouts(true);
+                }
+            }
+
             return Current;
         }
 

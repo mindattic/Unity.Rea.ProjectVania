@@ -158,7 +158,7 @@ namespace Unity.Rea.ProjectVania.Tests
             Toggle();
             Run("console full");
             Toggle();
-            Assert.That(_host.Cues.Played, Is.EqualTo(new[] { "machine_1_short", "machine_1" }));
+            Assert.That(_host.Cues.Played.Where(p => p.StartsWith("machine_1")), Is.EqualTo(new[] { "machine_1_short", "machine_1" }));
         }
 
         [Test]
@@ -168,7 +168,7 @@ namespace Unity.Rea.ProjectVania.Tests
             Run("mute");
             Toggle();
             Toggle();
-            Assert.That(_host.Cues.Played, Is.EqualTo(new[] { "machine_1_short" }));
+            Assert.That(_host.Cues.Played.Where(p => p.StartsWith("machine_1")), Is.EqualTo(new[] { "machine_1_short" }));
         }
 
         [Test]

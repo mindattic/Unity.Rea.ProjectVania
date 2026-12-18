@@ -77,6 +77,7 @@ namespace Unity.Rea.ProjectVania
             Device?.Dispose();
             Device = new InputSystemDevice(settings.Input.StickPressPoint);
             Input = new PlayerInput(player ?? PlayerId.One, settings.Input, Device);
+            Tour = null;
             Cues = GetComponent<CuePlayer>();
             if (Cues == null)
             {
@@ -91,6 +92,19 @@ namespace Unity.Rea.ProjectVania
             }
 
             Songs.Initialize(settings.Audio);
+        }
+
+        /// <summary>The self-playing showcase driving player one (U.VAN-T93), or null when the player drives.</summary>
+        public TourPilot Tour { get; private set; }
+
+        /// <summary>Raised once, the frame real input takes over from the tour.</summary>
+        public event System.Action TourEnded;
+
+        /// <summary>Hands player one's controls to the tour (<see cref="TourPilot.Argument"/>); real input takes them back.</summary>
+        public void StartTour()
+        {
+            Tour = new TourPilot(Device);
+            Input = new PlayerInput(Input.Player, Settings.Input, Tour);
         }
 
         /// <summary>
@@ -267,6 +281,11 @@ namespace Unity.Rea.ProjectVania
         void Update()
         {
             Tick(Time.unscaledDeltaTime);
+            if (Tour != null && !Tour.Touring)
+            {
+                Tour = null;
+                TourEnded?.Invoke();
+            }
         }
 
         void OnDestroy()

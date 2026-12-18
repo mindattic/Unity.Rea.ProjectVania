@@ -1,5 +1,5 @@
 {
-  "_source": "Console.cs, CheckInput_Console and ScriptManager.cs (RECONSTRUCTION 10). The panel starts at startY (minus its height) and is drawn with texture at textureAlpha; colours are the words console text|history <word> accept, backgrounds the words console bg <word> accepts. script holds every text and colour the script writes; banner line i goes to History[i]; the usage lines replace the original's crash on a too-short console text|history|bg or commander (BIBLE defect 11).",
+  "_source": "Console.cs, CheckInput_Console and ScriptManager.cs (RECONSTRUCTION 10). The panel starts at startY (minus its height) and is drawn with texture at textureAlpha; colours are the words console text|history <word> accept, backgrounds the words console bg <word> accepts. script holds every text and colour the script writes; the usage lines replace the original's crash on a too-short console text|history|bg or commander (BIBLE defect 11).",
   "height": 200,
   "fullHeight": 600,
   "textureAlpha": 0.75,
@@ -73,17 +73,6 @@
     "on": "On",
     "off": "Off",
     "noticeColour": "LightSteelBlue",
-    "banner": [
-      " <3  <3  <3  <3  <3  <3  <3 ",
-      "",
-      "|___   |___    |___     * ",
-      "|        |         |           | ",
-      "|        |----     |----       | ",
-      "|        |         |           | ",
-      "|        |-------  |-------    | ",
-      "",
-      " <3  <3  <3  <3  <3  <3  <3 "
-    ],
     "usageConsoleText": "usage: console text <red|white|blue|yellow|green|black>",
     "usageConsoleHistory": "usage: console history <red|white|blue|yellow|green|black>",
     "usageConsoleBg": "usage: console bg <red>",

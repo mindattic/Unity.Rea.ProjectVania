@@ -121,15 +121,6 @@ namespace Unity.Rea.ProjectVania.Core.Gui
                     host.SetMuted(!host.Muted);
                     host.Message(data.MutePrefix + (host.Muted ? data.On : data.Off), data.NoticeColour);
                     break;
-
-                case "lee":
-                case "buzzer":
-                    for (var i = 0; i < data.Banner.Count; i++)
-                    {
-                        console.SetHistory(i, data.Banner[i]);
-                    }
-
-                    break;
             }
         }
 

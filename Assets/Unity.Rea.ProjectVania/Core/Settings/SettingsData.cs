@@ -791,7 +791,6 @@ namespace Unity.Rea.ProjectVania.Core.Settings
             r.Check(data.FullHeight > data.Height, "fullHeight", "must be taller than the console's height");
             CheckWords(r, "colours", data.Colours);
             CheckWords(r, "backgrounds", data.Backgrounds);
-            r.Check(data.Script == null || data.Script.Banner.Count <= data.HistoryLines, "script", "banner has more lines than the history");
             return data;
         }
 
@@ -845,9 +844,6 @@ namespace Unity.Rea.ProjectVania.Core.Settings
         /// <summary>The pause and mute messages' colour (LightSteelBlue).</summary>
         public SettingsColour NoticeColour { get; private set; }
 
-        /// <summary><c>lee</c> / <c>buzzer</c>'s banner: line i is written to History[i].</summary>
-        public IReadOnlyList<string> Banner { get; private set; }
-
         /// <summary>The line a too-short <c>console text|history|bg</c> or <c>commander</c> writes instead of crashing (BIBLE defect 11, fixed).</summary>
         public string UsageConsoleText { get; private set; }
         public string UsageConsoleHistory { get; private set; }
@@ -868,7 +864,6 @@ namespace Unity.Rea.ProjectVania.Core.Settings
             On = r.Text("on"),
             Off = r.Text("off"),
             NoticeColour = r.Choice<SettingsColour>("noticeColour"),
-            Banner = r.Texts("banner", blankEntries: true),
             UsageConsoleText = r.Text("usageConsoleText"),
             UsageConsoleHistory = r.Text("usageConsoleHistory"),
             UsageConsoleBg = r.Text("usageConsoleBg"),

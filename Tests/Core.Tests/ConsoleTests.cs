@@ -439,17 +439,6 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             Assert.That(world.Events.OfType<QuitRequested>().Count(), Is.EqualTo(1));
         }
 
-        [TestCase("lee")]
-        [TestCase("buzzer")]
-        public void LeeWritesTheHeartBanner(string line)
-        {
-            var world = Bare(out var console);
-            Submit(world, line);
-            Assert.That(console.History.Take(9), Is.EqualTo(Settings.Console.Script.Banner));
-            Assert.That(console.History[0], Is.EqualTo(" <3  <3  <3  <3  <3  <3  <3 "));
-            Assert.That(console.History[2], Is.EqualTo("|___   |___    |___     * "));
-        }
-
         [Test]
         public void ConsoleClearBlanksAllButTheNewestLine()
         {
@@ -552,7 +541,6 @@ namespace Unity.Rea.ProjectVania.Core.Tests
             Assert.That(data.Colours.Select(c => c.Word), Is.EqualTo(new[] { "red", "white", "blue", "yellow", "green", "black" }));
             Assert.That(data.Backgrounds.Select(b => (b.Word, b.Value)), Is.EqualTo(new[] { ("red", "red") }));
             Assert.That(data.Texture, Is.EqualTo("console1"));
-            Assert.That(data.Script.Banner, Has.Count.EqualTo(9));
             Assert.That(SettingsColour.Green.ToRgba(), Is.EqualTo(new Rgba(0, 128, 0, 255)), "XNA's Green is half bright");
         }
     }

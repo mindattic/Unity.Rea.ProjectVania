@@ -71,7 +71,7 @@ namespace Unity.Rea.ProjectVania.EditorTools
                     Steps(host, 1);
                 }
 
-                foreach (var line in new[] { "lee", "say hello", "console history yellow", "console text", "ver", "console text green", "type here" })
+                foreach (var line in new[] { "say hello", "console history yellow", "console text", "ver", "console text green", "type here" })
                 {
                     Type(host, line, submit: line != "type here");
                 }

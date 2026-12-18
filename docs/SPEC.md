@@ -126,7 +126,7 @@ Stories A10 and A11
   Build U.VAN-US-A10 (owner 2026-10-23, in build order): As a player, Esc opens the original's three-level main menu (Game, Video with Toggle Fullscreen, Audio, Controls, Quit) over a darkened screen with its arrow indicator, titles, descriptions, wrap-around navigation and sounds, the world freezes while it is open, and Quit exits, with the game states Play, MainMenu, Console and MapEditor changing as the table in RECONSTRUCTION 2 says.
   Acceptance: the behaviour matches the original as recorded in `docs/RECONSTRUCTION.md`. Evidence: U.VAN-T13 closed.
 - **S4.1.2 Slide-down console (A11)** — U.VAN-T14 — built
-  Build U.VAN-US-A11 (owner 2026-10-23, in build order): As a player, the tilde key slides a 200 px console down over the world with its blinking prompt, 100-line history, command recall and typed-key rules, and runs the original's script language (say, yell, fade, play music, play battle, msg hi, exit, version, pause, mute, lee, console clear/full/text/history/bg and the colour parameters) with no crash on a short command (RECONSTRUCTION 10).
+  Build U.VAN-US-A11 (owner 2026-10-23, in build order): As a player, the tilde key slides a 200 px console down over the world with its blinking prompt, 100-line history, command recall and typed-key rules, and runs the original's script language (say, yell, fade, play music, play battle, msg hi, exit, version, pause, mute, console clear/full/text/history/bg and the colour parameters) with no crash on a short command (RECONSTRUCTION 10).
   Acceptance: the behaviour matches the original as recorded in `docs/RECONSTRUCTION.md`. Evidence: U.VAN-T14 closed.
 
 #### F4.2 Map editor — U.VAN-T66 — built

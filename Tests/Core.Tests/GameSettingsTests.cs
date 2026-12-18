@@ -449,12 +449,6 @@ namespace Unity.Rea.ProjectVania.Core.Tests
         }
 
         [Test]
-        public void TheConsoleBannerMayHoldBlankLines()
-        {
-            Assert.That(Load().Console.Script.Banner[1], Is.Empty);
-        }
-
-        [Test]
         public void UnitsThatDisagreeWithTheGridOrStepper_AreRejected()
         {
             Assert.That(LoadFails(Patched(GameSettings.GridFile, t => t.Replace("\"pixelsPerUnit\": 16", "\"pixelsPerUnit\": 32"))).Errors.Single(), Does.Contain("pixelsPerUnit"));

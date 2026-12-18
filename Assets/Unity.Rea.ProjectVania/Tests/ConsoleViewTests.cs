@@ -116,7 +116,6 @@ namespace Unity.Rea.ProjectVania.Tests
         public void TypedLinesGoToTheHistoryInItsColours()
         {
             Toggle();
-            Run("lee");
             Run("console text red");
             Run("console history blue");
             Step(new EditConsole(P1, ConsoleInput.Append, "abc"));
@@ -129,7 +128,6 @@ namespace Unity.Rea.ProjectVania.Tests
             Assert.That(_view.Line.style.color.value, Is.EqualTo(Rgb(255, 0, 0)));
             Assert.That(_view.History[0].text, Is.EqualTo("console history blue"));
             Assert.That(_view.History[0].style.color.value, Is.EqualTo(Rgb(0, 0, 255)));
-            Assert.That(_view.History[4].text, Is.EqualTo("|___   |___    |___     * "));
             Assert.That(_view.Prompt.style.left.value.value, Is.EqualTo(6f));
         }
 

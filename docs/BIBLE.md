@@ -285,8 +285,7 @@ script lower-cases the line; `play music|battle`, `fade in|out|off` and `msg hi`
 the words after the first with single spaces exactly as the original's loop did (so a doubled space keeps an empty word,
 and `say  x` quotes `'' x''`), `yell` upper-cased with `!`; then by word count: `exit`/`quit` (a `QuitRequested`, as the
 menu's Quit), `version`/`ver` (History[0], replacing the echo), `pause` (pauses a playing song, else resumes, with its
-LightSteelBlue message either way), `mute` (flips the world's `Muted`, "Mute: On|Off"), `lee`/`buzzer` (the banner into
-History[0..8]), `console clear` (all but History[0], defect 11b kept), `console full` (600 high), `console text|history
+LightSteelBlue message either way), `mute` (flips the world's `Muted`, "Mute: On|Off"),, `console clear` (all but History[0], defect 11b kept), `console full` (600 high), `console text|history
 <colour>` (the six XNA colours), `console bg red` (the 1 x 1 red texture; the only one), and `unit text|history|bg|full`
 with five words reaching the same parameters; `run`, `execute` and `commander` do nothing. Defect 11 is fixed: the two
 crashes (`console text|history|bg` or `commander x` with two words) write console.json's usage line under the echo

@@ -631,8 +631,7 @@ so leaving the console for the menu also appends "escape" to the line (U.VAN-T14
   - 1 word: `exit`/`quit` (exits the game); `version`/`ver` (`History[0] = "Version 0.0.1"`);
     `pause`/`unpause` (toggles `MediaPlayer`, message "Music Paused"/"Music Unpaused",
     LightSteelBlue); `mute`/`unmute` (toggles `Audio.Muted`, sets `MediaPlayer.Volume` to 0 or the
-    audio volume, message "Mute: On|Off"); `lee`/`buzzer` (writes a nine-line "LEE" heart banner into
-    `History[0..8]`).
+    audio volume, message "Mute: On|Off").
   - 2 words: `run`/`execute` (do nothing); `console clear|full|text|history|bg`; `commander ...`.
   - 3 words: `console text|history|bg <colour>` and `console clear|full ...`.
   - 4 words: `commander <x|y> ...` (empty handlers). 5 words: `unit text|history|bg|full ...` (the same

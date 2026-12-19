@@ -2,7 +2,7 @@
 # Unity.Rea.ProjectVania
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-rea-projectvania/)**
+[![Unity.Rea.ProjectVania tour](https://mindattic.com/projects/unity-rea-projectvania/shots/unity-rea-projectvania-shot-00.jpg)](https://mindattic.com/projects/unity-rea-projectvania/)
 <!-- /mindattic:showcase -->
 
 Reverse-engineered rebuild in Unity 6 of ProjectVania, a 2D XNA (C#) action-platformer prototype

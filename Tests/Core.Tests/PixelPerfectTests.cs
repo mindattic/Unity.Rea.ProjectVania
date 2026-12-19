@@ -21,20 +21,28 @@ namespace Unity.Rea.ProjectVania.Core.Tests
         }
 
         [Test]
-        public void A1920By1080WindowMagnifiesByOneAndLetterboxes()
+        public void A1920By1080WindowFillsItsHeightAndPillarboxes()
         {
             var v = PixelPerfect.Fit(1920, 1080);
-            Assert.That(v.Scale, Is.EqualTo(1));
-            Assert.That((v.X, v.Y, v.Width, v.Height), Is.EqualTo((560, 240, 800, 600)));
+            Assert.That(v.Scale, Is.EqualTo(0));
+            Assert.That((v.X, v.Y, v.Width, v.Height), Is.EqualTo((240, 0, 1440, 1080)));
         }
 
         [Test]
-        public void ALargeWindowTakesTheLargestWholeScaleOfTheTighterAxis()
+        public void AWindowHoldingAWholeMultipleReportsThatScale()
+        {
+            var v = PixelPerfect.Fit(1920, 1200);
+            Assert.That(v.Scale, Is.EqualTo(2));
+            Assert.That((v.X, v.Y, v.Width, v.Height), Is.EqualTo((160, 0, 1600, 1200)));
+        }
+
+        [Test]
+        public void AWideWindowFillsTheTighterAxis()
         {
             var v = PixelPerfect.Fit(2400, 1300);
-            Assert.That(v.Scale, Is.EqualTo(2));
-            Assert.That((v.Width, v.Height), Is.EqualTo((1600, 1200)));
-            Assert.That((v.X, v.Y), Is.EqualTo((400, 50)));
+            Assert.That(v.Scale, Is.EqualTo(0));
+            Assert.That((v.Width, v.Height), Is.EqualTo((1733, 1300)));
+            Assert.That((v.X, v.Y), Is.EqualTo((333, 0)));
         }
 
         [Test]

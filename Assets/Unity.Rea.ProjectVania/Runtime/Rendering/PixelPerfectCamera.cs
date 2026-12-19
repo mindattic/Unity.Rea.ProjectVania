@@ -5,7 +5,7 @@ namespace Unity.Rea.ProjectVania
 {
     /// <summary>
     /// Draws the 800x600 reference pixel-perfect: an orthographic camera showing exactly 600 rows at the grid's
-    /// pixels per unit, with its viewport set to the largest whole magnification the window holds, centred
+    /// pixels per unit, with its viewport set to the largest 4:3 the window holds, centred
     /// (<see cref="PixelPerfect"/>). It touches only <see cref="Camera"/>, so it is the same under any render
     /// pipeline; the pipeline itself is chosen by project assets, not by this code.
     /// </summary>

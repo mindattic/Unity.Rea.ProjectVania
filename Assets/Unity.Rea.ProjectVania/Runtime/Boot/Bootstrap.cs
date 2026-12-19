@@ -72,6 +72,8 @@ namespace Unity.Rea.ProjectVania
             Current = Compose(result.Settings);
             if (TourPilot.Requested())
             {
+                // A tour is recorded unattended, so it keeps playing while another window has the focus.
+                Application.runInBackground = true;
                 Current.StartTour();
                 var hudText = Current.GetComponentInChildren<HudTextView>();
                 if (hudText != null)

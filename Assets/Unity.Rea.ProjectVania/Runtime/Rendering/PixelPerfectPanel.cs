@@ -44,8 +44,8 @@ namespace Unity.Rea.ProjectVania
             var view = PixelPerfect.Fit(screenWidth, screenHeight);
             Viewport = view;
 
-            // Below one whole magnification the reference itself was shrunk to fit (PixelPerfect.Fit), so the
-            // panel follows with the same fractional scale instead of a meaningless scale of zero.
+            // When the fit is not a whole magnification (PixelPerfect.Fit), the panel follows with the same
+            // fractional scale instead of a meaningless scale of zero.
             var scale = view.Scale > 0 ? view.Scale : view.Width / (float)PixelPerfect.ReferenceWidth;
             var settings = Document.panelSettings;
             if (settings != null)

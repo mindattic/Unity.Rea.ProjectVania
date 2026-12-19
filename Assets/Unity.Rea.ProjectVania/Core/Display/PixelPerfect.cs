@@ -19,14 +19,14 @@ namespace Unity.Rea.ProjectVania.Core.Display
         public int Width { get; }
         public int Height { get; }
 
-        /// <summary>The whole-number magnification of the reference image (0 when the window is smaller than the reference and the image is shrunk to fit).</summary>
+        /// <summary>The whole-number magnification of the reference image (0 when the window's fit is not a whole multiple and the image is scaled by <see cref="Width"/> / 800).</summary>
         public int Scale { get; }
     }
 
     /// <summary>
     /// The pixel-perfect 800x600 reference (RECONSTRUCTION 0): the original draws to an 800x600 back buffer, so the
-    /// rebuild draws to that reference and magnifies it by the largest whole number the window holds, centred, so a
-    /// source pixel is always a whole number of screen pixels. Engine-free and pipeline-agnostic: the Runtime applies
+    /// rebuild draws to that reference and magnifies it to the largest 4:3 the window holds, centred (a whole number
+    /// when the window allows exactly that, point-sampled either way). Engine-free and pipeline-agnostic: the Runtime applies
     /// the result to a camera rectangle and the UI's reference resolution, whatever render pipeline draws.
     /// </summary>
     public static class PixelPerfect
@@ -42,21 +42,13 @@ namespace Unity.Rea.ProjectVania.Core.Display
                 throw new ArgumentOutOfRangeException(screenWidth <= 0 ? nameof(screenWidth) : nameof(screenHeight), "A window has a positive size.");
             }
 
-            var scale = Math.Min(screenWidth / ReferenceWidth, screenHeight / ReferenceHeight);
-            int width, height;
-            if (scale >= 1)
-            {
-                width = ReferenceWidth * scale;
-                height = ReferenceHeight * scale;
-            }
-            else
-            {
-                // Smaller than the reference: shrink to fit, keeping the 4:3 shape.
-                var ratio = Math.Min(screenWidth / (double)ReferenceWidth, screenHeight / (double)ReferenceHeight);
-                width = Math.Max(1, (int)(ReferenceWidth * ratio));
-                height = Math.Max(1, (int)(ReferenceHeight * ratio));
-                scale = 0;
-            }
+            // The largest 4:3 the window holds, filling its tighter axis as the original's back buffer filled a full
+            // screen (U.VAN-T97); the art is point-sampled, so it stays crisp at a fractional magnification too.
+            var ratio = Math.Min(screenWidth / (double)ReferenceWidth, screenHeight / (double)ReferenceHeight);
+            var width = Math.Max(1, Math.Min(screenWidth, (int)Math.Round(ReferenceWidth * ratio)));
+            var height = Math.Max(1, Math.Min(screenHeight, (int)Math.Round(ReferenceHeight * ratio)));
+            var whole = width / ReferenceWidth;
+            var scale = whole >= 1 && width == ReferenceWidth * whole && height == ReferenceHeight * whole ? whole : 0;
 
             return new PixelViewport((screenWidth - width) / 2, (screenHeight - height) / 2, width, height, scale);
         }

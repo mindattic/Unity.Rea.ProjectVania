@@ -137,7 +137,7 @@ namespace Unity.Rea.ProjectVania.Tests
         }
 
         [Test]
-        public void ThePixelPerfectCameraLetterboxesToAWholeScale()
+        public void ThePixelPerfectCameraPillarboxesToTheWindowHeight()
         {
             var go = new GameObject("pp", typeof(Camera), typeof(PixelPerfectCamera));
             try
@@ -146,10 +146,10 @@ namespace Unity.Rea.ProjectVania.Tests
                 pp.PixelsPerUnit = 16f;
                 pp.Apply(1920, 1080);
                 var rect = go.GetComponent<Camera>().rect;
-                Assert.That(pp.Viewport.Scale, Is.EqualTo(1));
-                Assert.That(rect.width, Is.EqualTo(800f / 1920f).Within(1e-6f));
-                Assert.That(rect.height, Is.EqualTo(600f / 1080f).Within(1e-6f));
-                Assert.That(rect.x, Is.EqualTo(560f / 1920f).Within(1e-6f));
+                Assert.That(pp.Viewport.Scale, Is.EqualTo(0));
+                Assert.That(rect.width, Is.EqualTo(1440f / 1920f).Within(1e-6f));
+                Assert.That(rect.height, Is.EqualTo(1f).Within(1e-6f));
+                Assert.That(rect.x, Is.EqualTo(240f / 1920f).Within(1e-6f));
             }
             finally
             {
